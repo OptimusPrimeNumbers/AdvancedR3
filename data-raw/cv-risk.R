@@ -2,7 +2,9 @@
 
 
 usethis::use_data_raw("cv-risk")
-13cv_risk_path <- here::here("data", "cv-risk.csv")
+
+
+cv_risk_path <- here::here("data", "cv-risk.csv")
 if (!fs::file_exists(cv_risk_path)) {
   download.file(
     "https://r-cubed-advanced.rostools.org/data/cv-risk.csv",
@@ -11,6 +13,9 @@ if (!fs::file_exists(cv_risk_path)) {
     mode = "wb"
   )
 }
+
+
+
 readr::read_csv(here::here("data/cv-risk.csv"))
 git_ci(
   c("data-raw/cv-risk.R", "data/cv-risk.csv"),
