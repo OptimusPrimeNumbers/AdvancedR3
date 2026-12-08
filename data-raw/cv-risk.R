@@ -22,5 +22,6 @@ git_ci(
   "Download data into data folder"
 )
 styler::style_dir()
+
 gert::git_add(".")
 gert::git_commit("Download and save data")
