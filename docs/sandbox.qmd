@@ -2,6 +2,8 @@
 title: "Draft Quarto document"
 author: "Your Name"
 format: html
+editor_options: 
+  chunk_output_type: inline
 ---
 
 ## Header 1
@@ -60,10 +62,10 @@ cv_risk |>
 ```
 
 ```{r}
-#' Create plots 
+#' Create plots
 #'
-#' @param data Create Plots Counts 
-#' @returns A plot object 
+#' @param data Create Plots Counts
+#' @returns A plot object
 create_plot_counts <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
@@ -72,8 +74,25 @@ create_plot_counts <- function(data) {
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
+
+create_plot_counts(targets::tar_read(cv_risk))
 ```
 
+
+## Building up one model
+
 ```{r}
-create_plot_counts(targets::tar_read(cv_risk))
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars
+
+data <- cv_risk
+
+subsetted_data <- data |>
+  select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
 ```
