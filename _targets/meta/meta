@@ -9,3 +9,5 @@ report|stem|eeeaa0e5b70a2a1d|614c3b62ce9bcc54|86913ccbb266ada5|787668912|docs/re
 create_plot_counts|function|eaddc079cf691529
 fit_model|function|2c28b637ae794ce6
 create_table_descriptive_stats|function|1154a30c9b4a535e
+fit_all_models|function|f5325db9b6fa23db
+all_models|stem|f68b35ea64ed7aeb|853756ae3c7528ef|94f640588f277889|-1913176831||t20796.5929765527s|s396b|396|rds|local|vector|||0.2||

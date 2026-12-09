@@ -70,5 +70,9 @@ list(
   tar_target(
     name = plots_counts,
     command = create_plot_counts(cv_risk)
+  ),
+  tar_target(
+    name = all_models,
+    command = fit_all_models(cv_risk)
   )
 )
