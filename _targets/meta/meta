@@ -5,4 +5,5 @@ data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|dat
 cv_risk|stem|56099fc44aff91a6|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5479574083s|s15501b|15501|rds|local|vector|||0.23||
 table_descriptive_stats|stem|a96dc3e5e5ac8d1f|ccf11ef3a393cfb8|217107fc9855c3e0|1291134815||t20796.3622745256s|s440b|440|rds|local|vector|||0.07||
 report|stem|b3ec1e5ea69c7677|6575ad714a343341|88f8a483de1b0bd8|787668912|docs/report.html*docs/report.qmd|t20796.3635404107s|s22847b|22847|file|local|vector|||17.14||
+create_plot_counts|function|247579810a03da57
 create_table_descriptive_stats|function|1154a30c9b4a535e
