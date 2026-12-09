@@ -17,3 +17,49 @@ create_plot_counts <- function(data) {
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name))
 }
+
+
+# model <- outcome_death ~ score2_10y
+# data <- cv_risk
+
+#' one model for all and all for one model
+#'
+#' @param data cv risk
+#' @param model variables
+#'
+#' @returns a table obejct
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = stats::binomial(link = logit)
+  )
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = tidyselect::everything()
+    )
+}
+
+
+
+#' one function
+#'
+#' @param data the data frame to fit the data
+#'
+#' @returns a data fram with results from all models
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
+}

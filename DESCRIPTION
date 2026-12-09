@@ -11,6 +11,8 @@ Imports:
     ggplot2,
     here,
     knitr,
+    purrr,
+    stats,
     tarchetypes,
     targets,
     tidyr,
