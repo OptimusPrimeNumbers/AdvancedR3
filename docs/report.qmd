@@ -24,3 +24,15 @@ cv_risk <- tar_read(cv_risk)
 tar_read(table_descriptive_stats) |>
   knitr::kable()
 ```
+
+
+##Results: Counts of binary variables 
+
+```{r}
+
+#|label: plot-binary-variables
+#|plot-cap: "Plots of Binary Variabels"
+
+tar_read(plots_counts)
+```
+

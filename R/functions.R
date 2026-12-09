@@ -7,7 +7,6 @@ create_table_descriptive_stats <- function(data) {
 }
 
 #' Create plots
-#'
 #' @param data Create Plots Counts
 #' @returns A plot object
 create_plot_counts <- function(data) {
@@ -16,5 +15,5 @@ create_plot_counts <- function(data) {
     tidyr::pivot_longer(targets::everything()) |>
     ggplot2::ggplot(ggplot2::aes(x = value)) +
     ggplot2::geom_bar() +
-    ggplot2::facet_wrap(vars(name))
+    ggplot2::facet_wrap(ggplot2::vars(name))
 }
