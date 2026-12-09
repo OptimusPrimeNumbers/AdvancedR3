@@ -8,8 +8,11 @@ BugReports: https://github.com/OptimusPrimeNumbers/AdvancedR3/issues
 Imports: 
     fs,
     here,
+    knitr,
     tarchetypes,
-    targets
+    targets,
+    tidyr,
+    tidyselect
 Suggests: 
     styler,
     usethis
