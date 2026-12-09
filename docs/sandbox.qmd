@@ -13,23 +13,23 @@ format: html
 library(tidyverse)
 library(targets)
 tar_config_set(stor = here::here("_targets"))
-cv_risk = tar_read(cv_risk)
+cv_risk <- tar_read(cv_risk)
 ```
 
 ## Making a Table 
 
 ```{r}
-cv_risk |> 
-  select(where(is.numeric)) |> 
-  pivot_longer(everything()) |> 
-  group_by(name) |> 
-  summarise(across(value, list(mean=mean, sd = sd)))
+cv_risk |>
+  select(where(is.numeric)) |>
+  pivot_longer(everything()) |>
+  group_by(name) |>
+  summarise(across(value, list(mean = mean, sd = sd)))
 ```
 
 
 
 ```{r}
-#' Advanced R3 table 
+#' Advanced R3 table
 #'
 #' @param data CV risk data table
 #'
@@ -38,7 +38,8 @@ cv_risk |>
 create_table_descriptive_stats <- function(data) {
   data |>
     dplyr::select(where(
-      is.numeric)) |>
+      is.numeric
+    )) |>
     tidyr::pivot_longer(tidyselect::everything()) |>
     dplyr::group_by(name) |>
     dplyr::summarise(dplyr::across(value, list(mean = mean, sd = sd)))
@@ -50,12 +51,29 @@ create_table_descriptive_stats(targets::tar_read(cv_risk))
 ## Plots of counts
 
 ```{r}
-cv_risk |> 
-  select(where(is.logical)) |> 
-  pivot_longer(everything()) |> 
-  ggplot(aes(x = value)) + 
-  geom_bar() + 
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(x = value)) +
+  geom_bar() +
   facet_wrap(vars(name))
 ```
 
+```{r}
+#' Create plots 
+#'
+#' @param data Create Plots Counts 
+#' @returns A plot object 
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(where(is.logical)) |>
+    tidyr::pivot_longer(targets::everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    geom_bar() +
+    facet_wrap(vars(name))
+}
+```
 
+```{r}
+create_plot_counts(targets::tar_read(cv_risk))
+```
