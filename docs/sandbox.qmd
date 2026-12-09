@@ -21,5 +21,27 @@ cv_risk = tar_read(cv_risk)
 ```{r}
 cv_risk |> 
   select(where(is.numeric)) |> 
-  pivot_longer(everything())
+  pivot_longer(everything()) |> 
+  group_by(name) |> 
+  summarise(across(value, list(mean=mean, sd = sd)))
+```
+
+
+
+```{r}
+#' Advanced R3 table 
+#'
+#' @param data CV risk data table
+#'
+#' @returns A data.frame/tibble
+
+create_table_descriptive_stats <- function(data) {
+  data |>
+    dplyr::select(where(is.numeric)) |> 
+    tidyr::pivot_longer(everything()) |> 
+    dplyr::group_by(name) |>
+    summarise(across(value, list(mean = mean, sd = sd)))
+}
+
+create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
