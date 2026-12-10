@@ -195,5 +195,7 @@ targets::tar_read(model_results) |>
     outcome = stringr::word(model, 1),
     predictor = stringr::word(model, 3),
     .before = tidyselect::everything()
-  )
+  ) |>
+  dplyr::filter(str_detect(predictor, term)) |>
+  dplyr::select(-term, -statistic, -p.value)
 ```

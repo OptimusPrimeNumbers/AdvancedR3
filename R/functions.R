@@ -72,5 +72,7 @@ fit_all_models <- function(data) {
       outcome = stringr::word(model, 1),
       predictor = stringr::word(model, 3),
       .before = tidyselect::everything()
-    )
+    ) |>
+    dplyr::filter(stringr::str_detect(predictor, term)) |>
+    dplyr::select(-term, -statistic, -p.value)
 }
