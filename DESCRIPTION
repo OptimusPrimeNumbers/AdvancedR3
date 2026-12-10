@@ -13,6 +13,7 @@ Imports:
     knitr,
     purrr,
     stats,
+    stringr,
     tarchetypes,
     targets,
     tidyr,

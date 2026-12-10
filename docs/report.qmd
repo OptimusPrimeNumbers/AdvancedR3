@@ -29,10 +29,18 @@ tar_read(table_descriptive_stats) |>
 ##Results: Counts of binary variables 
 
 ```{r}
-
 #|label: plot-binary-variables
 #|plot-cap: "Plots of Binary Variabels"
 
 tar_read(plots_counts)
 ```
 
+##Results
+
+```{r}
+#| label: tbl-model-results
+#| tbl-cap: "Results of the logistical regression models"
+
+tar_read(model_results) |>
+  knitr::kable()
+```
